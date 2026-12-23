@@ -1,0 +1,139 @@
+﻿<style>
+.elementor-element-ad7d85f,
+#creator.elementor-element-ad7d85f {
+  background-color: #24232B !important;
+  background-image:
+    linear-gradient(to right, rgba(247, 244, 238, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(247, 244, 238, 0.065) 1px, transparent 1px) !important;
+  background-size: 36px 36px !important;
+  overflow: hidden !important;
+}
+.elementor-element-10c232d {
+  position: relative !important;
+  z-index: 1 !important;
+}
+.elementor-element-10c232d::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  bottom: -140px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: 100vw !important;
+  background: #24232B !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+}
+.nm-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.nm-ig-card {
+  background: #F7F4EE;
+  color: #24232B;
+  border: 1.5px solid #24232B;
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.nm-ig-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.nm-ig-frame {
+  width: 100%;
+  background: #FFFFFF;
+  border: 1px solid #24232B;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.nm-ig-frame--yt {
+  background: #111111;
+}
+.nm-ig-frame iframe {
+  width: 100%;
+  height: 235px;
+  border: 0;
+  display: block;
+}
+.nm-ig-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.nm-ig-foot a {
+  color: #24232B;
+  text-decoration: underline;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+@media (max-width: 980px) {
+  .nm-preview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+}
+@media (max-width: 640px) {
+  .nm-preview-grid { grid-template-columns: 1fr; gap: 14px; }
+  .nm-ig-frame iframe { height: 220px; }
+}
+</style>
+
+<div class="nm-reveal" style="border-top:1px solid rgba(247,244,238,0.18);padding-top:32px;margin-bottom:20px;">
+  <span class="nm-mono" style="font-size:11px;color:#FFD166;letter-spacing:0.1em;">// CONTENT PREVIEWS</span>
+  <h3 class="nm-serif" style="margin:6px 0 6px 0;font-size:clamp(24px,2.8vw,32px);color:#F7F4EE;">A little of what I share.</h3>
+  <p style="margin:0;max-width:540px;font-size:14px;color:#D5D2E0;">Quick snapshots across Instagram, YouTube, and Pinterest.</p>
+</div>
+
+<div class="nm-preview-grid nm-reveal">
+  <div class="nm-ig-card">
+    <div class="nm-ig-head">
+      <span>INSTAGRAM · REELS &amp; TIPS</span>
+      <span style="width:9px;height:9px;border-radius:50%;border:1px solid #24232B;background:#FF6B6B;"></span>
+    </div>
+    <div class="nm-ig-frame">
+      <iframe src="https://www.instagram.com/p/DdYxTDhDUTe/embed/" title="The Code Station Instagram Post" loading="lazy" allowtransparency="true"></iframe>
+    </div>
+    <div class="nm-ig-foot">
+      <span class="nm-serif">Coding tips &amp; reels</span>
+      <a href="https://www.instagram.com/p/DdYxTDhDUTe/?img_index=1" target="_blank" rel="noopener noreferrer">Open ↗</a>
+    </div>
+  </div>
+
+  <div class="nm-ig-card">
+    <div class="nm-ig-head">
+      <span>YOUTUBE · VIDEO</span>
+      <span style="width:9px;height:9px;border-radius:50%;border:1px solid #24232B;background:#CEFF1A;"></span>
+    </div>
+    <div class="nm-ig-frame nm-ig-frame--yt">
+      <iframe src="https://www.youtube.com/embed/K0LdawPaFzE?si=Y1zX1_Vm1jvGZ7Y2" title="YouTube Video Preview" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="nm-ig-foot">
+      <span class="nm-serif">Watch on YouTube</span>
+      <a href="https://youtu.be/K0LdawPaFzE?si=Y1zX1_Vm1jvGZ7Y2" target="_blank" rel="noopener noreferrer">Open ↗</a>
+    </div>
+  </div>
+
+  <div class="nm-ig-card">
+    <div class="nm-ig-head">
+      <span>PINTEREST · RESOURCES</span>
+      <span style="width:9px;height:9px;border-radius:50%;border:1px solid #24232B;background:#FFD166;"></span>
+    </div>
+    <div class="nm-ig-frame">
+      <iframe src="https://assets.pinterest.com/ext/embed.html?id=87264286533595399" title="Pinterest Pin Developer Resources" loading="lazy"></iframe>
+    </div>
+    <div class="nm-ig-foot">
+      <span class="nm-serif">Developer resources</span>
+      <a href="https://in.pinterest.com/pin/87264286533595399/" target="_blank" rel="noopener noreferrer">Open ↗</a>
+    </div>
+  </div>
+</div>

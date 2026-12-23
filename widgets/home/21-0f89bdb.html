@@ -1,0 +1,72 @@
+﻿<style>
+.nm-brands-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.nm-brand-tile {
+  background: #FFFFFF;
+  border: 1.5px solid #24232B;
+  border-radius: 16px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 150px;
+  box-shadow: 4px 4px 0 #F7F4EE;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.nm-brand-tile:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #B8E986;
+}
+.nm-brand-img-box {
+  height: 68px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nm-brand-img-box img {
+  max-height: 64px;
+  max-width: 190px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+.nm-brand-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: #5C5A66;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+@media (max-width: 767px) {
+  .nm-brands-grid { grid-template-columns: 1fr; gap: 14px; }
+  .nm-brand-tile { min-height: 128px; padding: 22px 18px; }
+}
+</style>
+<div class="nm-brands-grid nm-reveal">
+  <div class="nm-brand-tile">
+    <div class="nm-brand-img-box">
+      <img decoding="async" src="https://aachalpardeshi.com/wp-content/uploads/2026/12/eduonix-logo.png" alt="Eduonix logo" loading="lazy" />
+    </div>
+    <span class="nm-brand-label">Eduonix</span>
+  </div>
+  <div class="nm-brand-tile">
+    <div class="nm-brand-img-box">
+      <img decoding="async" src="https://aachalpardeshi.com/wp-content/uploads/2026/12/benq-logo.png" alt="BenQ logo" loading="lazy" />
+    </div>
+    <span class="nm-brand-label">BenQ</span>
+  </div>
+  <div class="nm-brand-tile">
+    <div class="nm-brand-img-box">
+      <img decoding="async" src="https://aachalpardeshi.com/wp-content/uploads/2026/12/geeksforgeeks-logo.jpg" alt="GeeksforGeeks logo" loading="lazy" />
+    </div>
+    <span class="nm-brand-label">GeeksforGeeks</span>
+  </div>
+</div>

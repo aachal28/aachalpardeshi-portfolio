@@ -1,0 +1,297 @@
+﻿<style id="ap-newsletter-css">
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap');
+
+#newsletter.elementor-element {
+  padding: 0 !important;
+  --padding-top: 0px !important;
+  --padding-bottom: 0px !important;
+  --padding-left: 0px !important;
+  --padding-right: 0px !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+#newsletter > .e-con-inner,
+#newsletter .elementor-widget-html {
+  max-width: 100% !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.apn-section {
+  --apn-bg: #F7F4EE;
+  --apn-ink: #24232B;
+  --apn-muted: #5C5A66;
+  --apn-lime: #CEFF1A;
+  --apn-lav: #CFC3FF;
+  --apn-coral: #FF806B;
+  width: 100%;
+  background-color: var(--apn-bg);
+  background-image:
+    linear-gradient(to right, rgba(36, 35, 43, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(36, 35, 43, 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+  border-top: 1.5px solid var(--apn-ink);
+  padding: clamp(56px, 7vw, 88px) 24px;
+  color: var(--apn-ink);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  box-sizing: border-box;
+}
+.apn-section *, .apn-section *::before, .apn-section *::after { box-sizing: border-box; }
+
+.apn-card {
+  max-width: 1220px;
+  margin: 0 auto;
+  background: #FFFFFF;
+  border: 2px solid var(--apn-ink);
+  box-shadow: 9px 9px 0 var(--apn-lime);
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  overflow: hidden;
+}
+
+.apn-copy {
+  padding: clamp(28px, 4vw, 48px);
+  border-right: 1.5px solid var(--apn-ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+.apn-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  background: var(--apn-lav);
+  color: #111111;
+  border: 1.5px solid var(--apn-ink);
+  padding: 5px 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.apn-h2 {
+  margin: 0 !important;
+  font-family: 'Syne', sans-serif !important;
+  font-weight: 800 !important;
+  font-size: clamp(28px, 3.6vw, 44px) !important;
+  line-height: 1.05 !important;
+  letter-spacing: -0.025em !important;
+  color: var(--apn-ink) !important;
+}
+.apn-h2 em {
+  font-family: 'Instrument Serif', Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  font-size: 1.12em;
+  background: var(--apn-lime);
+  padding: 0 6px;
+}
+.apn-desc {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--apn-muted);
+  max-width: 540px;
+}
+.apn-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--apn-ink);
+}
+.apn-meta-pill {
+  padding: 4px 10px;
+  background: var(--apn-bg);
+  border: 1px solid rgba(36, 35, 43, 0.28);
+}
+
+.apn-action-col {
+  background: #17171C;
+  color: #F7F5EE;
+  padding: clamp(26px, 3.6vw, 42px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+.apn-dispatch-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(247, 245, 238, 0.16);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--apn-lime);
+  letter-spacing: 0.08em;
+}
+.apn-dots {
+  display: inline-flex;
+  gap: 6px;
+}
+.apn-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.apn-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.apn-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #CFC3FF;
+  text-transform: uppercase;
+}
+.apn-input {
+  width: 100% !important;
+  min-height: 46px !important;
+  padding: 11px 14px !important;
+  background: #111114 !important;
+  color: #F7F5EE !important;
+  border: 1.5px solid rgba(247, 245, 238, 0.35) !important;
+  border-radius: 0 !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 14px !important;
+  outline: none !important;
+}
+.apn-input::placeholder { color: #8A8894 !important; }
+.apn-input:focus { border-color: var(--apn-lime) !important; }
+
+.apn-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 2px;
+}
+.apn-submit {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  flex: 1 1 200px;
+  min-height: 46px !important;
+  padding: 12px 20px !important;
+  background: var(--apn-lime) !important;
+  color: #111111 !important;
+  border: 1.5px solid #111111 !important;
+  border-radius: 0 !important;
+  box-shadow: 4px 4px 0 #000000 !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease !important;
+}
+.apn-submit:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 #000000 !important;
+  background: #FFFFFF !important;
+}
+.apn-direct-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  min-height: 46px !important;
+  padding: 12px 16px !important;
+  background: transparent !important;
+  color: #F7F5EE !important;
+  border: 1px solid rgba(247, 245, 238, 0.35) !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: border-color 0.16s ease, color 0.16s ease !important;
+}
+.apn-direct-link:hover {
+  border-color: var(--apn-lav) !important;
+  color: var(--apn-lav) !important;
+}
+.apn-note {
+  margin: 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #9C99A8;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .apn-card { grid-template-columns: 1fr; }
+  .apn-copy { border-right: none; border-bottom: 1.5px solid var(--apn-ink); }
+}
+@media (max-width: 540px) {
+  .apn-section { padding: 44px 16px; }
+  .apn-card { box-shadow: 6px 6px 0 var(--apn-lime); }
+}
+</style>
+
+<section class="apn-section" aria-labelledby="apn-heading">
+  <div class="apn-card">
+    <div class="apn-copy">
+      <span class="apn-badge">10 // THE STATION WEEKLY · NEWSLETTER</span>
+      <h2 class="apn-h2" id="apn-heading">Join my newsletter — <em>The Station Weekly.</em></h2>
+      <p class="apn-desc">
+        Every week I share practical coding notes, web design discoveries, helpful developer tools, and honest creative experiments straight to your inbox.
+      </p>
+      <div class="apn-meta-row">
+        <span class="apn-meta-pill">✦ WEEKLY EDITION</span>
+        <span class="apn-meta-pill">✦ CODE · UI · TOOLS</span>
+        <span class="apn-meta-pill">✦ FREE ON SUBSTACK</span>
+      </div>
+    </div>
+
+    <div class="apn-action-col">
+      <div class="apn-dispatch-bar">
+        <span>DISPATCH // SUBSTACK</span>
+        <span class="apn-dots" aria-hidden="true">
+          <span style="background:#FF806B;"></span>
+          <span style="background:#CEFF1A;"></span>
+          <span style="background:#CFC3FF;"></span>
+        </span>
+      </div>
+
+      <form class="apn-form" id="apn-newsletter-form">
+        <label for="apn-email" class="apn-label">Your Email Address (Optional)</label>
+        <input type="email" id="apn-email" class="apn-input" placeholder="you@example.com" autocomplete="email" />
+        <div class="apn-btn-group">
+          <button type="submit" class="apn-submit">Join My Newsletter ↗</button>
+          <a href="https://thestationweekly.substack.com/subscribe?params=%5Bobject%20Object%5D" target="_blank" rel="noopener noreferrer" class="apn-direct-link">Open Substack ↗</a>
+        </div>
+      </form>
+
+      <p class="apn-note">Powered by Substack · Read anytime, unsubscribe in one click.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var form = document.getElementById('apn-newsletter-form');
+  var input = document.getElementById('apn-email');
+  if (!form) return;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = input ? input.value.trim() : '';
+    var target = email
+      ? 'https://thestationweekly.substack.com/subscribe?email=' + encodeURIComponent(email) + '&params=%5Bobject%20Object%5D'
+      : 'https://thestationweekly.substack.com/subscribe?params=%5Bobject%20Object%5D';
+    window.open(target, '_blank', 'noopener,noreferrer');
+  });
+})();
+</script>

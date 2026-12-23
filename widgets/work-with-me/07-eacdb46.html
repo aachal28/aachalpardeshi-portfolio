@@ -1,0 +1,54 @@
+﻿<section class="wwm-section wwm-grid-bg wwm-faq-wrap" id="faq">
+  <div class="wwm-wrap wwm-faq-grid">
+    <div>
+      <span class="wwm-sec-eyebrow">04 // GOOD TO KNOW</span>
+      <h2 class="wwm-sec-h2">Quick answers before you enquire.</h2>
+      <p class="wwm-sec-sub" style="margin-bottom:0;">Not sure which option fits best? Pick the closest enquiry type in the form below and add a quick note.</p>
+    </div>
+
+    <div class="wwm-faq-list" id="wwm-faq-list">
+      <div class="wwm-faq-item is-open">
+        <button type="button" class="wwm-faq-btn" aria-expanded="true">
+          <span>What freelance projects do you take on?</span>
+          <span class="wwm-faq-icon">+</span>
+        </button>
+        <div class="wwm-faq-ans">I work on custom website design, WordPress &amp; Elementor development, full website redesigns, high-clarity landing pages, and UI/UX improvements — typically wrapping focused builds in 2–4 weeks.</div>
+      </div>
+
+      <div class="wwm-faq-item">
+        <button type="button" class="wwm-faq-btn" aria-expanded="false">
+          <span>How do brand collaborations work with The Code Station?</span>
+          <span class="wwm-faq-icon">+</span>
+        </button>
+        <div class="wwm-faq-ans">We can partner on short-form developer reels, Instagram carousels, tutorials, or honest product/tool features. Just mention your product, campaign window, and deliverable goals in your enquiry.</div>
+      </div>
+
+      <div class="wwm-faq-item">
+        <button type="button" class="wwm-faq-btn" aria-expanded="false">
+          <span>What can we discuss in a Mentorship / Topmate session?</span>
+          <span class="wwm-faq-icon">+</span>
+        </button>
+        <div class="wwm-faq-ans">Portfolio feedback, breaking into web design or WordPress development, finding early freelance clients, pricing basics, and balancing content creation alongside client work.</div>
+      </div>
+
+      <div class="wwm-faq-item">
+        <button type="button" class="wwm-faq-btn" aria-expanded="false">
+          <span>Do you run WordPress workshops for colleges &amp; communities?</span>
+          <span class="wwm-faq-icon">+</span>
+        </button>
+        <div class="wwm-faq-ans">Yes! I love leading hands-on WordPress workshops, portfolio design sessions, and community talks — online globally or in-person around Pune &amp; India.</div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  document.querySelectorAll('#wwm-faq-list .wwm-faq-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.wwm-faq-item');
+      var open = item.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+})();
+</script>

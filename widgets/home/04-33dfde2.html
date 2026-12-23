@@ -1,0 +1,673 @@
+﻿<style id="aph-hero-css">
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500;1,9..144,700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap');
+
+.ap-hero-con,
+.ap-hero-con > .e-con-inner,
+.ap-hero-con > .elementor-widget,
+.ap-hero-con .elementor-widget-html {
+  --padding-top: 0px !important;
+  --padding-bottom: 0px !important;
+  --padding-left: 0px !important;
+  --padding-right: 0px !important;
+  --padding-inline-start: 0px !important;
+  --padding-inline-end: 0px !important;
+  --padding-block-start: 0px !important;
+  --padding-block-end: 0px !important;
+  --container-max-width: 100% !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.aph-root {
+  --aph-bg: #0e0e0e;
+  --aph-ink: #F7F5EE;
+  --aph-muted: #A9A6B3;
+  --aph-yellow: #fbbf09;
+  --aph-white: #FFFFFF;
+  position: relative;
+  width: 100%;
+  background-color: #0e0e0e;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 44px 44px;
+  color: #F7F5EE;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  border-bottom: 2px solid #24232B;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.aph-root *, .aph-root *::before, .aph-root *::after { box-sizing: border-box; }
+
+.aph-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(26px, 3.6vw, 44px) 24px clamp(44px, 5vw, 68px);
+  position: relative;
+}
+
+/* Top Meta Bar */
+.aph-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  padding-bottom: 22px;
+  border-bottom: 1px dashed rgba(247, 245, 238, 0.16);
+}
+.aph-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(247, 245, 238, 0.24);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #F7F5EE;
+}
+.aph-live-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22C55E;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.aph-live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(34, 197, 94, 0.7);
+  animation: aphPing 1.9s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+.aph-loc-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #A9A6B3;
+  text-transform: uppercase;
+}
+.aph-mantra-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #0e0e0e;
+  background: #fbbf09;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+/* Asymmetric Hero Stage Grid */
+.aph-grid {
+  display: grid;
+  grid-template-columns: 1.14fr 0.86fr;
+  gap: 28px 36px;
+  align-items: center;
+  padding-top: clamp(26px, 3.6vw, 44px);
+}
+
+/* Editorial Name Monumental Typography */
+.aph-left { position: relative; z-index: 4; }
+.aph-role-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-bottom: 14px;
+}
+.aph-role-mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #fbbf09;
+  text-transform: uppercase;
+}
+.aph-role-sep { color: rgba(247, 245, 238, 0.35); font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+.aph-role-italic {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-size: 14px;
+  color: #F7F5EE;
+  opacity: 0.9;
+}
+
+.aph-name-wrap {
+  margin: 0 0 22px !important;
+  line-height: 0.9 !important;
+  letter-spacing: -0.04em !important;
+}
+.aph-name-first {
+  display: block;
+  font-family: 'Syne', 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 800 !important;
+  font-size: clamp(50px, 8.6vw, 122px) !important;
+  line-height: 0.9 !important;
+  color: #F7F5EE !important;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(26px);
+  animation: aphNameReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+}
+.aph-name-last-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-top: 2px;
+  opacity: 0;
+  transform: translateY(26px);
+  animation: aphNameReveal 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+}
+.aph-name-last {
+  font-family: 'Fraunces', Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 700 !important;
+  font-size: clamp(48px, 8.2vw, 114px) !important;
+  line-height: 0.94 !important;
+  color: #fbbf09 !important;
+  letter-spacing: -0.03em !important;
+}
+.aph-name-scribble {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Caveat', cursive;
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 700;
+  color: #0e0e0e;
+  background: #FFFFFF;
+  border: 2px solid #fbbf09;
+  padding: 5px 14px;
+  border-radius: 999px;
+  transform: rotate(-3deg);
+  box-shadow: 3px 3px 0 #fbbf09;
+}
+
+/* Intro Paragraph with #fbbf09 Highlights */
+.aph-intro {
+  margin: 0 0 26px;
+  max-width: 560px;
+  font-size: clamp(17px, 1.95vw, 21px);
+  line-height: 1.58;
+  color: #E2DFEA;
+  font-weight: 500;
+}
+.aph-hl {
+  background: #fbbf09;
+  color: #0e0e0e;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 5px;
+  display: inline-block;
+  line-height: 1.32;
+}
+
+/* Two CTAs */
+.aph-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 30px;
+}
+.aph-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fbbf09 !important;
+  color: #0e0e0e !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 14.5px !important;
+  font-weight: 800 !important;
+  padding: 14px 26px !important;
+  border-radius: 999px !important;
+  border: 2px solid #fbbf09 !important;
+  text-decoration: none !important;
+  box-shadow: 4px 4px 0 #FFFFFF;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease !important;
+}
+.aph-btn-primary:hover {
+  background: #FFFFFF !important;
+  border-color: #FFFFFF !important;
+  box-shadow: 4px 4px 0 #fbbf09;
+  transform: translate(-2px, -2px);
+}
+.aph-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent !important;
+  color: #FFFFFF !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+  padding: 14px 24px !important;
+  border-radius: 999px !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.55) !important;
+  text-decoration: none !important;
+  transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease, transform 0.18s ease !important;
+}
+.aph-btn-secondary:hover {
+  background: #FFFFFF !important;
+  color: #0e0e0e !important;
+  border-color: #FFFFFF !important;
+  transform: translate(-2px, -2px);
+}
+
+/* Social Media Pill Bar (Major Visual Element) */
+.aph-social-block {
+  padding-top: 18px;
+  border-top: 1px dashed rgba(247, 245, 238, 0.18);
+}
+.aph-social-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-bottom: 12px;
+}
+.aph-social-kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #A9A6B3;
+  text-transform: uppercase;
+}
+.aph-reach-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fbbf09;
+}
+.aph-social-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.aph-soc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #FFFFFF;
+  color: #0e0e0e !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  animation: aphPillFloat 5.2s ease-in-out infinite;
+}
+.aph-soc-pill:nth-child(2) { animation-delay: 0.45s; }
+.aph-soc-pill:nth-child(3) { animation-delay: 0.9s; }
+.aph-soc-pill:nth-child(4) { animation-delay: 1.35s; }
+.aph-soc-pill:nth-child(5) { animation-delay: 1.8s; }
+.aph-soc-pill:nth-child(6) { animation-delay: 2.25s; }
+.aph-soc-pill:hover {
+  transform: translateY(-4px) scale(1.03) !important;
+  background: #fbbf09;
+  border-color: #FFFFFF;
+  box-shadow: 0 8px 20px rgba(251, 191, 9, 0.28);
+  animation-play-state: paused;
+}
+.aph-soc-stat {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  background: #0e0e0e;
+  color: #fbbf09;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.aph-soc-pill:hover .aph-soc-stat {
+  background: #0e0e0e;
+  color: #FFFFFF;
+}
+
+/* Right Sticker / Cutout Editorial Collage */
+.aph-collage {
+  position: relative;
+  min-height: 490px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Sticker Cutout 1: Main Denim + Laptop Cutout with Thick White + #fbbf09 Die-Cut Outline */
+.aph-cutout-main {
+  position: relative;
+  z-index: 3;
+  width: min(370px, 92%);
+  transform: rotate(-2deg);
+  transition: transform 0.25s ease-out;
+  animation: aphFloatCutout 6.2s ease-in-out infinite;
+}
+.aph-cutout-main img {
+  width: 100%;
+  height: auto;
+  display: block;
+  /* Crisp multi-directional white + yellow die-cut sticker outline */
+  filter:
+    drop-shadow(3px 0 0 #FFFFFF)
+    drop-shadow(-3px 0 0 #FFFFFF)
+    drop-shadow(0 3px 0 #FFFFFF)
+    drop-shadow(0 -3px 0 #FFFFFF)
+    drop-shadow(2px 2px 0 #FFFFFF)
+    drop-shadow(-2px -2px 0 #FFFFFF)
+    drop-shadow(6px 8px 0 #fbbf09);
+}
+
+/* Sticker Photo 2: WordCamp candid inside tilted organic die-cut shape */
+.aph-sticker-wc {
+  position: absolute;
+  top: 6px;
+  right: 0;
+  z-index: 4;
+  width: 158px;
+  transform: rotate(5deg);
+  transition: transform 0.25s ease-out;
+  animation: aphFloatSub 5.5s ease-in-out infinite reverse;
+}
+.aph-sticker-wc-frame {
+  width: 152px;
+  height: 152px;
+  overflow: hidden;
+  border-radius: 38% 62% 52% 48% / 46% 38% 62% 54%;
+  border: 4px solid #FFFFFF;
+  box-shadow: 0 0 0 3px #fbbf09, 6px 8px 0 rgba(0, 0, 0, 0.55);
+  background: #1A1A1F;
+}
+.aph-sticker-wc-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.aph-wc-caption {
+  position: relative;
+  margin: -10px auto 0;
+  display: table;
+  background: #FFFFFF;
+  color: #0e0e0e;
+  border: 1.5px solid #0e0e0e;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-family: 'Caveat', cursive;
+  font-size: 16px;
+  font-weight: 700;
+  transform: rotate(-4deg);
+  box-shadow: 2px 2px 0 #fbbf09;
+}
+
+/* Floating Handwritten Notes, Arrow & Curved Seal */
+.aph-anno-builder {
+  position: absolute;
+  left: -6px;
+  top: 42px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  pointer-events: none;
+}
+.aph-hand-tag {
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  font-weight: 700;
+  color: #fbbf09;
+  line-height: 1.05;
+  transform: rotate(-6deg);
+}
+.aph-arrow-svg {
+  animation: aphArrowBob 2.8s ease-in-out infinite;
+}
+
+.aph-circle-seal {
+  position: absolute;
+  left: 6px;
+  bottom: 34px;
+  z-index: 5;
+  width: 96px;
+  height: 96px;
+  animation: aphSpinSlow 16s linear infinite;
+  pointer-events: none;
+}
+
+.aph-floating-stat-sticker {
+  position: absolute;
+  right: 4px;
+  bottom: 42px;
+  z-index: 6;
+  background: #FFFFFF;
+  color: #0e0e0e;
+  border: 2px solid #0e0e0e;
+  border-radius: 14px;
+  padding: 9px 13px;
+  box-shadow: 4px 4px 0 #fbbf09;
+  transform: rotate(-3deg);
+  text-decoration: none !important;
+  transition: transform 0.18s ease;
+}
+.aph-floating-stat-sticker:hover { transform: rotate(0deg) scale(1.04); }
+
+/* Bottom Floating Strip */
+.aph-bottom-strip {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(247, 245, 238, 0.12);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: #A9A6B3;
+}
+
+@keyframes aphPing { 0% { transform: scale(1); opacity: 0.85; } 100% { transform: scale(2.6); opacity: 0; } }
+@keyframes aphNameReveal { to { opacity: 1; transform: translateY(0); } }
+@keyframes aphFloatCutout { 0%, 100% { transform: rotate(-2deg) translateY(0px); } 50% { transform: rotate(-1deg) translateY(-8px); } }
+@keyframes aphFloatSub { 0%, 100% { transform: rotate(5deg) translateY(0px); } 50% { transform: rotate(3deg) translateY(-7px); } }
+@keyframes aphPillFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-3px); } }
+@keyframes aphSpinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes aphArrowBob { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(4px, 3px); } }
+
+@media (max-width: 1024px) {
+  .aph-grid { grid-template-columns: 1fr; gap: 38px; }
+  .aph-collage { min-height: 430px; max-width: 480px; margin: 0 auto; width: 100%; }
+}
+@media (max-width: 640px) {
+  .aph-inner { padding: 20px 18px 36px; }
+  .aph-topbar { gap: 8px; padding-bottom: 16px; }
+  .aph-collage { min-height: 360px; }
+  .aph-cutout-main { width: min(270px, 78%); }
+  .aph-sticker-wc { width: 118px; top: 0; right: 2px; }
+  .aph-sticker-wc-frame { width: 114px; height: 114px; }
+  .aph-circle-seal { width: 74px; height: 74px; bottom: 16px; left: 0; }
+  .aph-floating-stat-sticker { bottom: 12px; right: 0; padding: 7px 10px; }
+  .aph-soc-pill { font-size: 12px; padding: 7px 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aph-name-first, .aph-name-last-row { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .aph-live-dot::after, .aph-soc-pill, .aph-cutout-main, .aph-sticker-wc, .aph-circle-seal, .aph-arrow-svg { animation: none !important; }
+}
+</style>
+
+<section class="aph-root" id="aph-hero-stage" aria-label="Introduction and creator identity">
+  <div class="aph-inner">
+    <!-- Top Architectural Strip -->
+    <div class="aph-topbar">
+      <span class="aph-status-pill">
+        <span class="aph-live-dot" aria-hidden="true"></span>
+        <span>OPEN FOR FREELANCE PROJECTS</span>
+      </span>
+      <span class="aph-loc-tag">PUNE, INDIA</span>
+      <span class="aph-mantra-tag">I DESIGN. I BUILD. I CREATE.</span>
+    </div>
+
+    <!-- Main Asymmetric Editorial Hero -->
+    <div class="aph-grid">
+      <div class="aph-left">
+        <div class="aph-role-row">
+          <span class="aph-role-mono">WEB DESIGNER &amp; DEVELOPER</span>
+          <span class="aph-role-sep">/</span>
+          <span class="aph-role-italic">Tech Content Creator</span>
+        </div>
+
+        <h1 class="aph-name-wrap">
+          <span class="aph-name-first">AACHAL</span>
+          <span class="aph-name-last-row">
+            <span class="aph-name-last">Pardeshi</span>
+            <span class="aph-name-scribble">✦ builder &amp; creator</span>
+          </span>
+        </h1>
+
+        <p class="aph-intro">
+          Hey, I’m Aachal. I <span class="aph-hl">design websites</span>, <span class="aph-hl">build digital experiences</span> and <span class="aph-hl">create content</span> around technology.
+        </p>
+
+        <div class="aph-ctas">
+          <a href="#Projects" class="aph-btn-primary">Explore My Work →</a>
+          <a href="#contact" class="aph-btn-secondary">Let’s Collaborate ↗</a>
+        </div>
+
+        <!-- Prominent Social Ecosystem Badges -->
+        <div class="aph-social-block">
+          <div class="aph-social-head">
+            <span class="aph-social-kicker">FIND ME ACROSS THE INTERNET</span>
+            <span class="aph-reach-badge">48K+ @thecodestation_ · 3M reach</span>
+          </div>
+
+          <div class="aph-social-pills">
+            <a href="https://www.instagram.com/thecodestation_/" target="_blank" rel="noopener noreferrer" class="aph-soc-pill">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+              <span>Instagram</span>
+              <span class="aph-soc-stat">48K+</span>
+            </a>
+
+            <a href="https://in.pinterest.com/pin/872642865330176332/" target="_blank" rel="noopener noreferrer" class="aph-soc-pill">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.64 19.32c-.05-.83-.1-2.1.02-3 .11-.81.7-5.17.7-5.17s-.18-.36-.18-.9c0-.84.49-1.47 1.1-1.47.52 0 .77.39.77.86 0 .52-.33 1.3-.5 2.02-.14.6.3 1.1.9 1.1 1.08 0 1.91-1.14 1.91-2.78 0-1.45-1.04-2.47-2.53-2.47-1.72 0-2.73 1.29-2.73 2.63 0 .52.2 1.08.45 1.38.05.06.06.11.04.17l-.17.68c-.03.1-.09.13-.21.08-.79-.37-1.28-1.52-1.28-2.44 0-1.99 1.44-3.82 4.17-3.82 2.19 0 3.89 1.56 3.89 3.65 0 2.18-1.37 3.93-3.28 3.93-.64 0-1.24-.33-1.45-.72l-.39 1.5c-.14.55-.53 1.24-.79 1.66A10 10 0 1 0 12 2z"/></svg>
+              <span>Pinterest</span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/aachalpardeshi/" target="_blank" rel="noopener noreferrer" class="aph-soc-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 8.5H3.56V20h3.38V8.5zM5.25 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM20.44 13.02c0-3.03-1.62-4.77-4.24-4.77-1.95 0-2.83 1.08-3.32 1.83V8.5H9.5v11.5h3.38v-5.7c0-1.5.28-2.95 2.14-2.95 1.83 0 1.86 1.72 1.86 3.05V20h3.38v-6.98z"/></svg>
+              <span>LinkedIn</span>
+            </a>
+
+            <a href="https://twitter.com/aachal28" target="_blank" rel="noopener noreferrer" class="aph-soc-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2H21.5l-7.11 8.13L22.75 22h-6.55l-5.13-6.71L5.2 22H1.94l7.61-8.7L1.5 2h6.71l4.64 6.13L18.244 2zm-1.15 18h1.8L7.23 3.9H5.3L17.094 20z"/></svg>
+              <span>X</span>
+            </a>
+
+            <a href="https://www.youtube.com/@The.CodeStation" target="_blank" rel="noopener noreferrer" class="aph-soc-pill">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.5a3 3 0 0 0-2.1-2.1C19 5 12 5 12 5s-7 0-8.9.4A3 3 0 0 0 1 7.5 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.5 3 3 0 0 0 2.1 2.1C5 19 12 19 12 19s7 0 8.9-.4a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12a31 31 0 0 0-.5-4.5zM9.75 15V9l5.5 3-5.5 3z"/></svg>
+              <span>YouTube</span>
+            </a>
+
+            <a href="https://github.com/aachal28" target="_blank" rel="noopener noreferrer" class="aph-soc-pill">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.48 2 2 6.59 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49v-1.73c-2.78.62-3.37-1.21-3.37-1.21-.45-1.19-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.35 9.35 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9v2.82c0 .27.18.58.69.48A10.26 10.26 0 0 0 22 12.25C22 6.59 17.52 2 12 2z"/></svg>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Asymmetric Sticker-Cutout Photo Collage -->
+      <div class="aph-collage">
+        <!-- Handwritten label + curved animated arrow -->
+        <div class="aph-anno-builder" aria-hidden="true">
+          <span class="aph-hand-tag">builder mode — let’s ship!</span>
+          <svg class="aph-arrow-svg" width="58" height="44" viewBox="0 0 58 44" fill="none">
+            <path d="M8 4C12 22 26 32 49 34" stroke="#fbbf09" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="4 3"/>
+            <path d="M41 27L51 34L42 40" stroke="#fbbf09" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <!-- Organic Rounded Sticker Photo 2: WordCamp Asia 2026 -->
+        <div class="aph-sticker-wc" data-aph-parallax="-12">
+          <div class="aph-sticker-wc-frame">
+            <img decoding="async" src="https://aachalpardeshi.com/wp-content/uploads/2026/12/aachal-wc-asia-2026-elementor.jpg" alt="Aachal Pardeshi at WordCamp Asia 2026" />
+          </div>
+          <span class="aph-wc-caption">WordCamp Asia ’26 ✦</span>
+        </div>
+
+        <!-- Main Color Cutout Sticker 1: Aachal holding laptop -->
+        <div class="aph-cutout-main" data-aph-parallax="16">
+          <img decoding="async" src="https://aachalpardeshi.com/wp-content/uploads/2026/04/AAGNLAg10so_1760028837054-e1775374887583.png" alt="Aachal Pardeshi cutout sticker with laptop" />
+        </div>
+
+        <!-- Curved Circular Rotating Stamp -->
+        <svg class="aph-circle-seal" viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <path id="aphCirclePath" d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0"/>
+          </defs>
+          <text fill="#fbbf09" font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="700" letter-spacing="2.2">
+            <textPath href="#aphCirclePath">DESIGN • CODE • CONTENT • PUNE • </textPath>
+          </text>
+          <text x="60" y="65" text-anchor="middle" fill="#FFFFFF" font-size="18">✳</text>
+        </svg>
+
+        <!-- Sticker Annotation Badge -->
+        <a href="https://www.instagram.com/thecodestation_/" target="_blank" rel="noopener noreferrer" class="aph-floating-stat-sticker">
+          <span style="display:block;font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:700;color:#5C5A66;">THE CODE STATION</span>
+          <strong style="font-family:'Fraunces',Georgia,serif;font-size:18px;color:#0e0e0e;">48K+ devs &amp; learners ↗</strong>
+        </a>
+      </div>
+    </div>
+
+    <!-- Bottom Editorial Tag Strip -->
+    <div class="aph-bottom-strip">
+      <span>BUILDING THINGS ON THE INTERNET ✦</span>
+      <span>WEBSITES · WORDPRESS · UI/UX · TECH CONTENT</span>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var stage = document.getElementById('aph-hero-stage');
+  if (!stage) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var items = stage.querySelectorAll('[data-aph-parallax]');
+  if (!items.length) return;
+
+  stage.addEventListener('pointermove', function(e){
+    var rect = stage.getBoundingClientRect();
+    var dx = (e.clientX - rect.left) / rect.width - 0.5;
+    var dy = (e.clientY - rect.top) / rect.height - 0.5;
+    items.forEach(function(el){
+      var depth = parseFloat(el.getAttribute('data-aph-parallax') || '0');
+      el.style.marginLeft = (dx * depth).toFixed(1) + 'px';
+      el.style.marginTop = (dy * depth * 0.7).toFixed(1) + 'px';
+    });
+  });
+
+  stage.addEventListener('pointerleave', function(){
+    items.forEach(function(el){
+      el.style.marginLeft = '';
+      el.style.marginTop = '';
+    });
+  });
+})();
+</script>

@@ -1,0 +1,50 @@
+﻿<span class="wwm-sec-eyebrow">05 // ENQUIRE OR SAY HELLO</span>
+<h2 class="wwm-sec-h2">Tell me what you have in mind.</h2>
+<p style="margin:0 0 18px;font-size:15.5px;line-height:1.65;color:#5C5A66;">Select your enquiry type on the right so I know how to help right away, book a discovery call or Topmate session, or reach me directly by email.</p>
+
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;">
+  <a href="https://calendly.com/aachalpardeshi" target="_blank" rel="noopener noreferrer" class="wwm-btn-lime">Schedule a 15-min Calendly Call ↗</a>
+  <button type="button" class="wwm-btn-ink" data-enquiry-pick="Mentorship" style="cursor:pointer;">Topmate 1:1 Mentorship →</button>
+</div>
+
+<div class="wwm-contact-cards">
+  <div class="wwm-ch-card" style="background:#FFF8E1;box-shadow:4px 4px 0 #FFD166;">
+    <div>
+      <span class="wwm-ch-label">MENTORSHIP · TOPMATE 1:1 SESSIONS</span>
+      <strong style="font-size:14.5px;color:#24232B;">Portfolio reviews, student guidance &amp; freelancing chats</strong>
+    </div>
+    <a href="https://aachalpardeshi.com/speaking/#mentoring" class="wwm-copy-btn" style="text-decoration:none;background:#FFD166;">Book / Details →</a>
+  </div>
+
+  <div class="wwm-ch-card">
+    <div>
+      <span class="wwm-ch-label">FREELANCE · SPEAKING · GENERAL</span>
+      <a href="mailto:hello@aachalpardeshi.com" class="wwm-ch-val">hello@aachalpardeshi.com</a>
+    </div>
+    <button type="button" class="wwm-copy-btn" data-copy="hello@aachalpardeshi.com">Copy</button>
+  </div>
+
+  <div class="wwm-ch-card">
+    <div>
+      <span class="wwm-ch-label">BRAND COLLABS · THE CODE STATION</span>
+      <a href="mailto:codestation22@gmail.com" class="wwm-ch-val">codestation22@gmail.com</a>
+    </div>
+    <button type="button" class="wwm-copy-btn" data-copy="codestation22@gmail.com">Copy</button>
+  </div>
+</div>
+<p class="wwm-mono" style="margin:14px 0 0;font-size:11.5px;color:#5C5A66;">● TYPICAL REPLY: 1–2 BUSINESS DAYS</p>
+<script>
+(function(){
+  document.querySelectorAll('.wwm-copy-btn[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var val = btn.getAttribute('data-copy');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(function(){
+          btn.textContent = 'Copied ✓';
+          setTimeout(function(){ btn.textContent = 'Copy'; }, 1500);
+        });
+      }
+    });
+  });
+})();
+</script>

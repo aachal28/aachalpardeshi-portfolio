@@ -1,0 +1,106 @@
+﻿<style id="ap-editorial-navbar-css">
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&display=swap');
+#masthead.site-header,
+body.ast-theme-transparent-header #masthead.site-header {
+  position: sticky !important; top: 0; z-index: 9990;
+  background: #F7F4EE !important; border-bottom: 1.5px solid #24232B !important;
+  box-shadow: none !important; overflow: visible !important;
+}
+#masthead .ast-primary-header-bar { background: transparent !important; min-height: 70px !important; border-bottom: none !important; }
+#masthead .site-primary-header-wrap.ast-container { max-width: 1268px !important; padding-left: 24px !important; padding-right: 24px !important; }
+#masthead .site-branding { display: inline-flex !important; align-items: center !important; min-width: 0 !important; }
+#masthead .custom-logo-link, #masthead .ap-nav-brand { display: inline-flex !important; align-items: center !important; gap: 10px !important; text-decoration: none !important; line-height: 1 !important; }
+#masthead .custom-logo-link img.custom-logo { display: none !important; }
+.ap-nav-badge { display: inline-flex; align-items: center; justify-content: center; background: #CEFF1A; color: #111111; border: 1.5px solid #24232B; border-radius: 6px; padding: 5px 10px; font-family: 'Syne', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 16px; line-height: 1; box-shadow: 2px 2px 0 #24232B; flex-shrink: 0; }
+.ap-nav-title { font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-size: 17px; letter-spacing: -0.02em; color: #24232B; white-space: nowrap; }
+#ast-hf-menu-1 { display: flex !important; align-items: center !important; gap: 3px !important; flex-wrap: nowrap !important; }
+#ast-hf-menu-1 .menu-item > .menu-link { font-family: 'Plus Jakarta Sans', sans-serif !important; font-size: 13px !important; font-weight: 600 !important; color: #24232B !important; padding: 7px 10px !important; border-radius: 999px !important; border: 1.5px solid transparent !important; line-height: 1.2 !important; white-space: nowrap !important; transition: background .16s ease, border-color .16s ease, transform .16s ease !important; }
+#ast-hf-menu-1 .menu-item > .menu-link:hover { background: #FFFFFF !important; border-color: #24232B !important; color: #24232B !important; }
+#ast-hf-menu-1 .current-menu-item > .menu-link { background: #CEFF1A !important; border-color: #24232B !important; color: #111111 !important; font-weight: 700 !important; box-shadow: 2px 2px 0 #24232B !important; }
+#masthead .ast-header-button-1 .ast-custom-button { display: inline-flex !important; align-items: center !important; gap: 8px !important; background: #24232B !important; color: #FFFFFF !important; border: 1.5px solid #24232B !important; border-radius: 999px !important; padding: 9px 16px !important; font-family: 'Plus Jakarta Sans', sans-serif !important; font-size: 12.5px !important; font-weight: 700 !important; line-height: 1.15 !important; transition: all .18s ease !important; white-space: nowrap !important; }
+#masthead .ast-header-button-1 .ast-custom-button-link:hover .ast-custom-button { background: #CEFF1A !important; color: #111111 !important; box-shadow: 2px 2px 0 #24232B !important; }
+.ap-cta-dot { width: 7px; height: 7px; border-radius: 50%; background: #CEFF1A; display: inline-block; flex-shrink: 0; }
+#masthead .ast-header-button-1 .ast-custom-button-link:hover .ap-cta-dot { background: #15803D; }
+@media (max-width: 1260px) and (min-width: 1025px) {
+  #masthead .site-primary-header-wrap.ast-container { padding-left: 14px !important; padding-right: 14px !important; }
+  .ap-nav-title { font-size: 14.5px; }
+  #ast-hf-menu-1 { gap: 2px !important; }
+  #ast-hf-menu-1 .menu-item > .menu-link { font-size: 12px !important; padding: 6px 8px !important; }
+  #masthead .ast-header-button-1 .ast-custom-button { padding: 8px 12px !important; font-size: 11.5px !important; }
+}
+@media (max-width: 1024px) {
+  #ast-desktop-header { display: none !important; }
+  #ast-mobile-header { display: block !important; position: relative !important; }
+  #ast-mobile-header .ast-primary-header-bar { min-height: 64px !important; padding-left: 18px !important; padding-right: 18px !important; }
+  #ast-mobile-header .ast-builder-grid-row { display: flex !important; align-items: center !important; justify-content: space-between !important; width: 100% !important; }
+  #ast-mobile-header .main-header-menu-toggle { display: inline-flex !important; align-items: center !important; justify-content: center !important; width: 42px !important; height: 42px !important; border: 1.5px solid #24232B !important; border-radius: 10px !important; background: #FFFFFF !important; color: #24232B !important; padding: 0 !important; box-shadow: 2px 2px 0 #24232B !important; cursor: pointer !important; }
+  #ast-mobile-header .main-header-menu-toggle .mobile-menu-toggle-icon { display: inline-flex !important; align-items: center !important; justify-content: center !important; }
+  #ast-mobile-header .main-header-menu-toggle .ast-mobile-svg { width: 18px !important; height: 18px !important; fill: #24232B !important; }
+  #ast-mobile-header .main-header-menu-toggle .ast-close-svg { display: none !important; }
+  #ast-mobile-header.ap-mob-open .main-header-menu-toggle { background: #CEFF1A !important; }
+  #ast-mobile-header.ap-mob-open .main-header-menu-toggle .ast-menu3-svg, #ast-mobile-header .main-header-menu-toggle.toggled .ast-menu3-svg { display: none !important; }
+  #ast-mobile-header.ap-mob-open .main-header-menu-toggle .ast-close-svg, #ast-mobile-header .main-header-menu-toggle.toggled .ast-close-svg { display: inline-block !important; }
+  #ast-mobile-header .ast-mobile-header-content { display: none !important; position: absolute !important; top: 100% !important; left: 0 !important; right: 0 !important; width: 100% !important; z-index: 9991 !important; background: #F7F4EE !important; border-top: 1.5px solid #24232B !important; border-bottom: 2px solid #24232B !important; padding: 16px 20px 22px !important; box-shadow: 0 12px 28px rgba(17, 17, 17, 0.12) !important; max-height: calc(100vh - 64px) !important; overflow-y: auto !important; box-sizing: border-box !important; }
+  #ast-mobile-header.ap-mob-open .ast-mobile-header-content { display: block !important; }
+  #ast-mobile-header .ast-builder-menu-mobile, #ast-mobile-header .ast-main-header-bar-alignment, #ast-mobile-header .main-header-bar-navigation, #ast-mobile-header #ast-mobile-site-navigation, #ast-mobile-header .main-navigation { display: block !important; width: 100% !important; }
+  #ast-hf-mobile-menu { display: flex !important; flex-direction: column !important; gap: 8px !important; margin: 0 !important; padding: 0 !important; list-style: none !important; width: 100% !important; }
+  #ast-hf-mobile-menu .menu-item { display: block !important; width: 100% !important; border: none !important; margin: 0 !important; }
+  #ast-hf-mobile-menu .menu-item > .menu-link { display: flex !important; align-items: center !important; justify-content: space-between !important; width: 100% !important; font-family: 'Plus Jakarta Sans', sans-serif !important; font-size: 16px !important; font-weight: 600 !important; color: #24232B !important; padding: 12px 16px !important; border-radius: 12px !important; border: 1.5px solid rgba(36, 35, 43, 0.14) !important; background: #FFFFFF !important; text-decoration: none !important; box-sizing: border-box !important; }
+  #ast-hf-mobile-menu .current-menu-item > .menu-link { background: #CEFF1A !important; border-color: #24232B !important; color: #111111 !important; font-weight: 700 !important; box-shadow: 2px 2px 0 #24232B !important; }
+}
+.ap-mob-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 14px; background: #24232B; color: #FFFFFF !important; border: 1.5px solid #24232B; border-radius: 999px; padding: 13px 18px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; text-decoration: none !important; box-sizing: border-box; }
+.ap-mob-cta:hover { background: #CEFF1A; color: #111111 !important; box-shadow: 2px 2px 0 #24232B; }
+@media (max-width: 480px) {
+  #ast-mobile-header .ast-primary-header-bar { padding-left: 14px !important; padding-right: 14px !important; }
+  .ap-nav-title { font-size: 15px; } .ap-nav-badge { font-size: 14px; padding: 4px 8px; }
+}
+</style>
+<script>
+(function(){
+  function enhanceNavbar() {
+    document.querySelectorAll('#masthead .site-branding').forEach(function(brand){
+      if (brand.querySelector('.ap-nav-badge')) return;
+      var logoLink = brand.querySelector('.custom-logo-link');
+      if (logoLink) logoLink.innerHTML = '<span class="ap-nav-badge">aP.</span><span class="ap-nav-title">Aachal Pardeshi</span>';
+      else brand.innerHTML = '<a href="https://aachalpardeshi.com/" class="ap-nav-brand" rel="home" aria-label="Aachal Pardeshi Home"><span class="ap-nav-badge">aP.</span><span class="ap-nav-title">Aachal Pardeshi</span></a>';
+    });
+    document.querySelectorAll('#masthead .ast-header-button-1 .ast-custom-button').forEach(function(btn){
+      if (btn.dataset.apEnhanced) return;
+      btn.dataset.apEnhanced = '1';
+      btn.innerHTML = '<span class="ap-cta-dot" aria-hidden="true"></span><span>Book a call ↗</span>';
+    });
+    var mobHeader = document.getElementById('ast-mobile-header');
+    var mobWrap = mobHeader ? mobHeader.querySelector('.ast-mobile-header-content') : null;
+    if (mobWrap && !mobWrap.querySelector('.ap-mob-cta')) {
+      var cta = document.createElement('a'); cta.className = 'ap-mob-cta'; cta.href = 'https://calendly.com/aachalpardeshi';
+      cta.target = '_blank'; cta.rel = 'noopener noreferrer';
+      cta.innerHTML = '<span class="ap-cta-dot" aria-hidden="true"></span><span>Book a call ↗</span>'; mobWrap.appendChild(cta);
+    }
+    var toggleBtn = mobHeader ? mobHeader.querySelector('.main-header-menu-toggle') : null;
+    if (mobHeader && toggleBtn && !toggleBtn.dataset.apToggleBound) {
+      toggleBtn.dataset.apToggleBound = '1';
+      function syncMobState() {
+        var expanded = toggleBtn.getAttribute('aria-expanded') === 'true' || toggleBtn.classList.contains('toggled');
+        mobHeader.classList.toggle('ap-mob-open', expanded);
+        if (mobWrap) mobWrap.style.display = '';
+      }
+      new MutationObserver(syncMobState).observe(toggleBtn, { attributes: true, attributeFilter: ['aria-expanded', 'class'] });
+      toggleBtn.addEventListener('click', function() {
+        var wasExpanded = toggleBtn.getAttribute('aria-expanded') === 'true' || toggleBtn.classList.contains('toggled');
+        setTimeout(function() {
+          var nowExpanded = toggleBtn.getAttribute('aria-expanded') === 'true' || toggleBtn.classList.contains('toggled');
+          if (nowExpanded === wasExpanded) {
+            var next = !wasExpanded; toggleBtn.setAttribute('aria-expanded', next ? 'true' : 'false');
+            toggleBtn.classList.toggle('toggled', next); syncMobState();
+          }
+        }, 25);
+      });
+      if (mobWrap) mobWrap.querySelectorAll('a').forEach(function(a) { a.addEventListener('click', function() { if (toggleBtn.getAttribute('aria-expanded') === 'true' || toggleBtn.classList.contains('toggled')) { toggleBtn.setAttribute('aria-expanded', 'false'); toggleBtn.classList.remove('toggled'); syncMobState(); } }); });
+      document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && mobHeader.classList.contains('ap-mob-open')) { toggleBtn.setAttribute('aria-expanded', 'false'); toggleBtn.classList.remove('toggled'); syncMobState(); } });
+      window.addEventListener('resize', function() { if (window.innerWidth > 1024 && mobHeader.classList.contains('ap-mob-open')) { toggleBtn.setAttribute('aria-expanded', 'false'); toggleBtn.classList.remove('toggled'); syncMobState(); } });
+      syncMobState();
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', enhanceNavbar); else enhanceNavbar();
+})();
+</script>

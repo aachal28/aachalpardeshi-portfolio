@@ -1,0 +1,185 @@
+﻿<style id="ap-loader-css">
+#ap-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background-color: #111111;
+  background-image:
+    linear-gradient(to right, rgba(247, 245, 238, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(247, 245, 238, 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+  color: #F7F5EE;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  transition: transform 0.34s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.28s ease;
+  will-change: transform, opacity;
+  cursor: pointer;
+}
+#ap-loader.is-done {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+.apl-top {
+  position: absolute;
+  top: 22px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #929292;
+}
+.apl-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #F7F5EE;
+  font-weight: 700;
+}
+.apl-badge {
+  background: #CEFF1A;
+  color: #111111;
+  padding: 3px 7px;
+  font-weight: 800;
+  border-radius: 4px;
+}
+.apl-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+.apl-word-row {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 20px);
+}
+.apl-dot {
+  width: clamp(10px, 1.4vw, 15px);
+  height: clamp(10px, 1.4vw, 15px);
+  border-radius: 50%;
+  background: #CEFF1A;
+  flex-shrink: 0;
+}
+.apl-word {
+  font-family: 'Syne', 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(40px, 7.6vw, 88px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #F7F5EE;
+}
+.apl-word.is-italic {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(48px, 8.6vw, 102px);
+}
+.apl-lang {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #CFC3FF;
+  text-transform: uppercase;
+}
+.apl-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 0%;
+  background: #CEFF1A;
+  transition: width 0.14s linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  #ap-loader { display: none !important; }
+}
+</style>
+
+<div id="ap-loader" role="status" aria-live="polite" aria-label="Loading Aachal Pardeshi portfolio">
+  <div class="apl-top">
+    <span class="apl-brand"><span class="apl-badge">aP.</span> AACHAL PARDESHI</span>
+    <span>CLICK TO SKIP →</span>
+  </div>
+  <div class="apl-center">
+    <div class="apl-word-row">
+      <span class="apl-dot" aria-hidden="true"></span>
+      <span class="apl-word" id="apl-word">Hi.</span>
+    </div>
+    <span class="apl-lang" id="apl-lang">ENGLISH</span>
+  </div>
+  <div class="apl-bar" id="apl-bar" aria-hidden="true"></div>
+</div>
+
+<script>
+(function () {
+  var loader = document.getElementById('ap-loader');
+  var wordEl = document.getElementById('apl-word');
+  var langEl = document.getElementById('apl-lang');
+  var barEl = document.getElementById('apl-bar');
+  if (!loader || !wordEl) return;
+
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    loader.remove();
+    return;
+  }
+
+  var greetings = [
+    { word: 'Hi.', lang: 'ENGLISH', delay: 200, italic: false },
+    { word: 'नमस्ते', lang: 'NAMASTE · हिन्दी', delay: 145, italic: false },
+    { word: 'नमस्कार', lang: 'NAMASKAR · मराठी', delay: 145, italic: false },
+    { word: 'こんにちは', lang: 'KONNICHIWA · JAPANESE', delay: 145, italic: false },
+    { word: 'Bonjour.', lang: 'FRENCH', delay: 145, italic: true },
+    { word: '¡Hola!', lang: 'SPANISH', delay: 165, italic: false }
+  ];
+
+  var idx = 0;
+  var closed = false;
+  var timerId = null;
+
+  function dismiss() {
+    if (closed) return;
+    closed = true;
+    if (timerId) clearTimeout(timerId);
+    if (barEl) barEl.style.width = '100%';
+    loader.classList.add('is-done');
+    setTimeout(function () {
+      if (loader && loader.parentNode) loader.remove();
+    }, 380);
+  }
+
+  function step() {
+    if (closed) return;
+    var item = greetings[idx];
+    wordEl.textContent = item.word;
+    wordEl.classList.toggle('is-italic', !!item.italic);
+    if (langEl) langEl.textContent = item.lang;
+    if (barEl) barEl.style.width = Math.round(((idx + 1) / greetings.length) * 100) + '%';
+
+    idx += 1;
+    if (idx < greetings.length) {
+      timerId = setTimeout(step, item.delay);
+    } else {
+      timerId = setTimeout(dismiss, item.delay);
+    }
+  }
+
+  loader.addEventListener('click', dismiss);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') dismiss();
+  }, { once: true });
+
+  step();
+  setTimeout(dismiss, 1750);
+})();
+</script>

@@ -1,0 +1,176 @@
+﻿<section class="ms-section-white" id="beyond-screen">
+  <div class="ms-wrap">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;">
+      <div>
+        <span class="ms-kicker ms-kicker--coral">02. BEYOND THE SCREEN</span>
+        <h2 class="ms-h2">Things I enjoy <em>outside work.</em></h2>
+      </div>
+      <p style="margin:0;max-width:400px;font-size:14.5px;line-height:1.55;color:#5C5A66;">Books I’m picking up, sketches &amp; creative experiments, the desk I spend hours at, and the little everyday things I genuinely love.</p>
+    </div>
+
+    <div class="ms-beyond-grid">
+      <!-- 1. Books I'm reading -->
+      <article class="ms-bcard ms-bcard--books ms-anim">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+          <div>
+            <span class="nm-mono" style="font-size:11px;font-weight:700;color:#FF6B6B;">BOOKS I’M READING</span>
+            <h3 class="nm-serif" style="margin:4px 0 0;font-size:24px;color:#24232B;">Animated shelf — click any book.</h3>
+          </div>
+          <span class="nm-mono" style="font-size:10.5px;background:#F7F4EE;border:1px solid #24232B;border-radius:999px;padding:4px 10px;">CLICK TO OPEN ✦</span>
+        </div>
+
+        <div class="ms-shelf-stage">
+          <div class="ms-bookshelf" id="ms-bookshelf" aria-label="Interactive colorful bookshelf">
+            <div class="ms-shelf-plank" aria-hidden="true"></div>
+          </div>
+          <div class="ms-book-reader">
+            <div>
+              <span class="nm-mono" id="ms-book-mood" style="display:inline-block;background:#CEFF1A;border:1px solid #24232B;border-radius:999px;padding:3px 10px;font-size:10px;font-weight:700;color:#24232B;">CREATIVE HABITS</span>
+              <h4 class="nm-serif" id="ms-book-title" style="margin:10px 0 5px;font-size:21px;line-height:1.2;color:#24232B;">Show Your Work!</h4>
+              <p class="nm-mono" id="ms-book-author" style="margin:0 0 10px;font-size:11px;color:#5C5A66;">Austin Kleon</p>
+              <p id="ms-book-note" style="margin:0;font-size:14px;line-height:1.6;color:#4A4854;">The book that pushed me to share small notes and experiments publicly instead of hoarding half-finished files.</p>
+            </div>
+            <span class="nm-mono" style="font-size:10px;color:#7A7787;">Editable in MS_BOOKS list ✦</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Art I've made -->
+      <article class="ms-bcard ms-bcard--art ms-anim">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <span class="nm-mono" style="font-size:11px;font-weight:700;color:#B45309;">ART I’VE MADE</span>
+          <span style="display:inline-flex;animation:msSpinSlow 9s linear infinite;font-size:18px;" aria-hidden="true">✳</span>
+        </div>
+        <h3 class="nm-serif" style="margin:8px 0 10px;font-size:24px;color:#24232B;">Sketchbooks, posters &amp; play.</h3>
+        <p style="margin:0 0 16px;font-size:14.5px;line-height:1.62;color:#5C5A66;">Away from client deliverables, I still doodle in paper notebooks, test weird poster typography in Canva, save color palettes, and build spontaneous layout concepts just for fun.</p>
+        <div style="background:#FFFFFF;border:1.5px solid #24232B;border-radius:12px;padding:13px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span style="width:18px;height:18px;border-radius:50%;background:#FF6B6B;border:1px solid #24232B;"></span>
+            <span style="width:18px;height:18px;border-radius:50%;background:#CEFF1A;border:1px solid #24232B;"></span>
+            <span style="width:18px;height:18px;border-radius:50%;background:#8E7CFF;border:1px solid #24232B;"></span>
+            <span style="width:18px;height:18px;border-radius:50%;background:#FFD166;border:1px solid #24232B;"></span>
+          </div>
+          <a href="#creative-corner" class="nm-mono" style="font-size:11px;font-weight:700;color:#24232B;text-decoration:underline;">Jump to Creative Corner ↓</a>
+        </div>
+      </article>
+
+      <!-- 3. My workspace (Animated colorful PC & Cozy Desk Setup) -->
+      <article class="ms-bcard ms-bcard--workspace ms-anim" id="ms-workspace-card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+          <div>
+            <span class="nm-mono" style="font-size:11px;font-weight:700;color:#CEFF1A;">MY WORKSPACE</span>
+            <h3 class="nm-serif" style="margin:4px 0 0;font-size:24px;color:#F7F4EE;">Cozy desk setup, colorful PC &amp; warm lamp.</h3>
+          </div>
+          <button type="button" class="ms-lamp-btn" id="ms-lamp-btn" aria-pressed="false">💡 Flip lamp glow</button>
+        </div>
+
+        <div class="ms-desk-mini" aria-label="Animated colorful PC and desk setup">
+          <div class="ms-lamp-glow" aria-hidden="true"></div>
+          <div class="ms-desk-row">
+            <div class="ms-pc-unit">
+              <div class="ms-pc-bezel">
+                <div class="ms-pc-display">
+                  <div class="ms-pc-split">
+                    <div class="ms-pc-canvas">
+                      <span class="nm-mono" style="font-size:8.5px;color:#CEFF1A;font-weight:700;">FIGMA CANVAS</span>
+                      <div style="height:22px;background:linear-gradient(90deg,#FF6B6B,#FFD166,#8E7CFF);border-radius:5px;"></div>
+                      <span class="nm-mono" style="font-size:8px;color:#A6A3B8;">grid · type · color</span>
+                    </div>
+                    <div class="ms-pc-code">
+                      <div><span style="color:#8E7CFF;">.desk</span> {</div>
+                      <div style="padding-left:6px;color:#CEFF1A;">focus: warm;</div>
+                      <div style="padding-left:6px;color:#7CE8FF;">tabs: 42;</div>
+                      <div>}<span style="display:inline-block;width:5px;height:9px;background:#CEFF1A;margin-left:3px;vertical-align:middle;animation:msCursorBlink 1s steps(1,end) infinite;"></span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="ms-pc-stand" aria-hidden="true"></div>
+              <div class="ms-pc-base" aria-hidden="true"></div>
+              <div class="ms-keyboard" aria-hidden="true">
+                <span class="ms-key ms-key--coral"></span><span class="ms-key"></span><span class="ms-key ms-key--lav"></span><span class="ms-key"></span><span class="ms-key ms-key--accent"></span><span class="ms-key"></span><span class="ms-key ms-key--coral"></span><span class="ms-key"></span><span class="ms-key ms-key--accent" style="width:32px;"></span><span class="ms-key"></span><span class="ms-key ms-key--lav"></span>
+              </div>
+            </div>
+
+            <div class="ms-desk-side">
+              <div class="ms-mug-wrap" title="Chai or iced coffee nearby">
+                <div class="ms-steam" aria-hidden="true"><span></span><span></span></div>
+                <div class="ms-mug"></div>
+              </div>
+              <div class="ms-desk-stack" title="Books on desk">
+                <div class="ms-stack-book" style="width:104px;background:#CEFF1A;margin-right:4px;">DESIGN</div>
+                <div class="ms-stack-book" style="width:118px;background:#8E7CFF;color:#FFFFFF;">NOTEBOOK</div>
+                <div class="ms-stack-book" style="width:124px;background:#FF6B6B;color:#FFFFFF;">FICTION</div>
+              </div>
+            </div>
+          </div>
+          <div class="ms-desk-slab" aria-hidden="true"></div>
+        </div>
+        <p style="margin:14px 0 0;font-size:13.5px;line-height:1.58;color:#CFCAD8;">Big display for split-screen design &amp; live code, laptop + phone for mobile checks, paper notebooks for first sketches, and iced coffee never far away.</p>
+      </article>
+
+      <!-- 4. Things I love -->
+      <article class="ms-bcard ms-bcard--love ms-anim">
+        <span class="nm-mono" style="font-size:11px;font-weight:700;color:#5B21B6;">THINGS I LOVE</span>
+        <h3 class="nm-serif" style="margin:8px 0 10px;font-size:24px;color:#24232B;">Simple joys &amp; inspirations.</h3>
+        <p style="margin:0;font-size:14.5px;line-height:1.6;color:#5C5A66;">A mix of cozy screen-off moments and curious visual rabbit holes.</p>
+        <div class="ms-love-tags">
+          <span class="ms-stamp">📺 Comfort sitcoms &amp; sci-fi</span>
+          <span class="ms-stamp">☕ Quiet Pune coffee corners</span>
+          <span class="ms-stamp">🎧 Lo-fi focus playlists</span>
+          <span class="ms-stamp">📌 Curating Pinterest boards</span>
+          <span class="ms-stamp">🗒️ Crisp stationery &amp; pens</span>
+          <span class="ms-stamp">🔤 Cool signage &amp; packaging</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  window.MS_BOOKS = [
+    { title: "Show Your Work!", author: "Austin Kleon", mood: "CREATIVE HABITS", color: "#FF6B6B", height: 152, note: "The book that pushed me to share small notes and experiments publicly instead of hoarding half-finished files." },
+    { title: "Steal Like an Artist", author: "Austin Kleon", mood: "INSPIRATION", color: "#FFD166", height: 140, note: "Short, visual, and endlessly comforting whenever everything good feels like it’s already been made." },
+    { title: "The Design of Everyday Things", author: "Don Norman", mood: "UX THINKING", color: "#CEFF1A", height: 162, note: "Makes you notice good buttons, confusing doors, and thoughtful interfaces everywhere." },
+    { title: "Atomic Habits", author: "James Clear", mood: "DAILY ROUTINE", color: "#CFC3FF", height: 146, note: "Handy for staying consistent with freelance client timelines and weekly videos." },
+    { title: "Evening Fiction", author: "Paperback Pick", mood: "UNPLUGGING", color: "#7CE8FF", height: 134, note: "A screen-free chapter before sleep so my eyes finally get a break from Figma grids." }
+  ];
+
+  var shelf = document.getElementById('ms-bookshelf');
+  var titleEl = document.getElementById('ms-book-title');
+  var authorEl = document.getElementById('ms-book-author');
+  var moodEl = document.getElementById('ms-book-mood');
+  var noteEl = document.getElementById('ms-book-note');
+
+  if (shelf && window.MS_BOOKS) {
+    window.MS_BOOKS.forEach(function(book, idx){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ms-book' + (idx === 0 ? ' is-active' : '');
+      btn.style.backgroundColor = book.color;
+      btn.style.height = book.height + 'px';
+      btn.setAttribute('aria-label', book.title + ' by ' + book.author);
+      btn.innerHTML = '<span class="ms-book-dot" aria-hidden="true"></span><span class="ms-book-spine">' + book.title + '</span><span class="ms-book-ribbon" aria-hidden="true"></span>';
+      btn.addEventListener('click', function(){
+        shelf.querySelectorAll('.ms-book').forEach(function(b){ b.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+        if (titleEl) titleEl.textContent = book.title;
+        if (authorEl) authorEl.textContent = book.author;
+        if (moodEl) { moodEl.textContent = book.mood; moodEl.style.backgroundColor = book.color; }
+        if (noteEl) noteEl.textContent = book.note;
+      });
+      shelf.appendChild(btn);
+    });
+  }
+
+  var lampBtn = document.getElementById('ms-lamp-btn');
+  var wsCard = document.getElementById('ms-workspace-card');
+  if (lampBtn && wsCard) {
+    lampBtn.addEventListener('click', function(){
+      var on = wsCard.classList.toggle('is-day');
+      lampBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      lampBtn.textContent = on ? '🌙 Dim desk lamp' : '💡 Flip lamp glow';
+    });
+  }
+})();
+</script>

@@ -1,0 +1,143 @@
+﻿<div class="wwm-type-box" id="wwm-type-box">
+  <span class="wwm-type-label">1. Select Enquiry Type</span>
+  <div class="wwm-type-pills" id="wwm-type-pills" role="radiogroup" aria-label="Enquiry Type">
+    <button type="button" class="wwm-type-pill is-active" data-type="Freelance Project" aria-checked="true">Freelance Project</button>
+    <button type="button" class="wwm-type-pill" data-type="Brand Collaboration" aria-checked="false">Brand Collaboration</button>
+    <button type="button" class="wwm-type-pill" data-type="Mentorship" aria-checked="false">Mentorship</button>
+    <button type="button" class="wwm-type-pill" data-type="Speaking & Workshop" aria-checked="false">Speaking &amp; Workshop</button>
+  </div>
+  <div class="wwm-sub-pills" id="wwm-sub-pills" aria-label="Specific Focus"></div>
+  <p class="wwm-type-hint" id="wwm-type-hint"></p>
+</div>
+<script>
+(function(){
+  var catalog = {
+    'Freelance Project': {
+      subs: ['Website design', 'WordPress development', 'Website redesign', 'Landing pages', 'UI/UX'],
+      hint: 'Share your project goals, timeline, or an example site you like.',
+      msgPlaceholder: 'Tell me about your website, timeline, and what you need built or redesigned...'
+    },
+    'Brand Collaboration': {
+      subs: ['Tech content', 'Sponsored content', 'Product & tool collab'],
+      hint: 'Include your product link, content format, and target campaign window.',
+      msgPlaceholder: 'Share your product/tool link, collaboration idea, and ideal timeline...'
+    },
+    'Mentorship': {
+      subs: ['Topmate session', 'Student guidance', 'Freelancing & web dev discussion'],
+      hint: 'Tell me what stage you are at and what you want clarity on.',
+      msgPlaceholder: 'Let me know what you are learning or building and what we should cover...'
+    },
+    'Speaking & Workshop': {
+      subs: ['Event session', 'WordPress workshop', 'Community event'],
+      hint: 'Add your event name, format (online/in-person), expected date, and audience.',
+      msgPlaceholder: 'Share your event details, preferred topic (e.g., WordPress, UI/UX, freelancing), and dates...'
+    }
+  };
+
+  var activeType = 'Freelance Project';
+  var activeSub = 'Website design';
+
+  function syncForm(shouldFocus) {
+    var form = document.querySelector('#wwm-form-col form.wpcf7-form');
+    if (!form) return;
+    var subjInput = form.querySelector('input[name="your-subject"]');
+    var msgInput = form.querySelector('textarea[name="your-message"]');
+    var cfg = catalog[activeType];
+
+    if (subjInput) {
+      subjInput.value = activeType + (activeSub ? ' — ' + activeSub : '');
+      subjInput.dispatchEvent(new Event('input', { bubbles: true }));
+      subjInput.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    if (msgInput && cfg) {
+      msgInput.setAttribute('placeholder', cfg.msgPlaceholder);
+    }
+
+    var labels = form.querySelectorAll('label');
+    labels.forEach(function(lbl){
+      var span = lbl.querySelector('.wpcf7-form-control-wrap');
+      if (!span) return;
+      var fname = span.getAttribute('data-name');
+      var txt = '';
+      if (fname === 'your-name') txt = 'Your Name *';
+      else if (fname === 'your-email') txt = 'Your Email *';
+      else if (fname === 'your-subject') txt = 'Enquiry Type & Subject *';
+      else if (fname === 'your-message') txt = 'Enquiry Details';
+      if (txt && lbl.firstChild && lbl.firstChild.nodeType === 3) {
+        lbl.firstChild.nodeValue = txt + ' ';
+      }
+    });
+
+    if (shouldFocus && form.querySelector('input[name="your-name"]')) {
+      form.querySelector('input[name="your-name"]').focus();
+    }
+  }
+
+  function renderSubs() {
+    var subWrap = document.getElementById('wwm-sub-pills');
+    var hintEl = document.getElementById('wwm-type-hint');
+    var cfg = catalog[activeType];
+    if (!subWrap || !cfg) return;
+
+    subWrap.innerHTML = '';
+    if (cfg.subs.indexOf(activeSub) === -1) activeSub = cfg.subs[0];
+
+    cfg.subs.forEach(function(sub){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'wwm-sub-pill' + (sub === activeSub ? ' is-active' : '');
+      b.textContent = sub;
+      b.addEventListener('click', function(){
+        activeSub = sub;
+        renderSubs();
+        syncForm(false);
+      });
+      subWrap.appendChild(b);
+    });
+
+    if (hintEl) hintEl.textContent = cfg.hint;
+  }
+
+  function selectType(typeName, scrollAndFocus) {
+    if (!catalog[typeName]) return;
+    activeType = typeName;
+    activeSub = catalog[typeName].subs[0];
+    document.querySelectorAll('#wwm-type-pills .wwm-type-pill').forEach(function(p){
+      var isCur = p.getAttribute('data-type') === typeName;
+      p.classList.toggle('is-active', isCur);
+      p.setAttribute('aria-checked', isCur ? 'true' : 'false');
+    });
+    renderSubs();
+    syncForm(!!scrollAndFocus);
+    if (scrollAndFocus) {
+      var target = document.getElementById('inquiry');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  document.querySelectorAll('#wwm-type-pills .wwm-type-pill').forEach(function(p){
+    p.addEventListener('click', function(){
+      selectType(p.getAttribute('data-type'), false);
+    });
+  });
+
+  document.querySelectorAll('[data-enquiry-pick]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      selectType(btn.getAttribute('data-enquiry-pick'), true);
+    });
+  });
+
+  function initSelector() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var qType = (params.get('type') || '').toLowerCase();
+      var map = { freelance: 'Freelance Project', collab: 'Brand Collaboration', mentorship: 'Mentorship', speaking: 'Speaking & Workshop' };
+      if (map[qType]) { selectType(map[qType], false); return; }
+    } catch (e) {}
+    renderSubs();
+    syncForm(false);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initSelector);
+  else initSelector();
+})();
+</script>

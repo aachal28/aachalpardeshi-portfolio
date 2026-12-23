@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Code Station - Workspace CSS Art</title>
+  <style>
+    :root {
+      --wall-yellow: #f4b41a;
+      --wall-yellow-light: #f8c63d;
+      --floor-white: #e5e7eb;
+      --desk-white: #ffffff;
+      --desk-shade: #e2e8f0;
+      --hair: #141212;
+      --hair-highlight: #272323;
+      --skin: #e0a986;
+      --skin-shadow: #c98f6b;
+      --top-black: #18181b;
+      --jeans-denim: #1e293b;
+      --jeans-seam: #334155;
+      --neon-pink: #ff2a85;
+      --neon-cyan: #00f0ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #1e1b18;
+      font-family: 'Courier New', Courier, monospace;
+    }
+
+    /* Main Room Canvas */
+    .scene {
+      position: relative;
+      width: 820px;
+      height: 540px;
+      background: radial-gradient(circle at 42% 35%, var(--wall-yellow-light) 0%, var(--wall-yellow) 100%);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Floor */
+    .floor {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 52px;
+      background: linear-gradient(to bottom, #cbd5e1, var(--floor-white));
+      z-index: 1;
+    }
+
+    /* ================= NEON WALL SIGN ================= */
+    .neon-sign {
+      position: absolute;
+      top: 40px;
+      left: 36%;
+      transform: translateX(-50%);
+      padding: 14px 28px;
+      background: #16111d;
+      border: 3px solid var(--neon-cyan);
+      border-radius: 12px;
+      box-shadow:
+        0 0 12px var(--neon-cyan),
+        inset 0 0 12px var(--neon-cyan),
+        0 14px 28px rgba(0, 0, 0, 0.22);
+      text-align: center;
+      z-index: 2;
+    }
+
+    .neon-text {
+      display: block;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow:
+        0 0 5px #fff,
+        0 0 12px var(--neon-pink),
+        0 0 24px var(--neon-pink),
+        0 0 42px var(--neon-pink);
+      animation: flicker 4.5s infinite alternate;
+    }
+
+    .neon-sub {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 4px;
+      color: var(--neon-cyan);
+      margin-top: 5px;
+      text-shadow: 0 0 8px var(--neon-cyan);
+    }
+
+    /* ================= WHITE DESK ================= */
+    .desk {
+      position: absolute;
+      bottom: 42px;
+      left: 175px;
+      width: 345px;
+      height: 175px;
+      z-index: 3;
+    }
+
+    .desk-top {
+      width: 100%;
+      height: 14px;
+      background: var(--desk-white);
+      border-radius: 3px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+      position: relative;
+      z-index: 4;
+    }
+
+    .desk-leg-left {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      width: 24px;
+      height: 161px;
+      background: var(--desk-shade);
+    }
+
+    .desk-leg-right {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 26px;
+      height: 161px;
+      background: var(--desk-white);
+      box-shadow: -4px 0 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .desk-back-panel {
+      position: absolute;
+      top: 52px;
+      left: 38px;
+      width: 267px;
+      height: 62px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    /* ================= LAPTOP & DESK ITEMS ================= */
+    .laptop {
+      position: absolute;
+      bottom: 217px;
+      left: 205px;
+      z-index: 4;
+    }
+
+    .laptop-screen-frame {
+      width: 175px;
+      height: 112px;
+      background: #18181b;
+      border-radius: 8px 8px 2px 2px;
+      padding: 7px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+    }
+
+    .laptop-screen {
+      width: 100%;
+      height: 100%;
+      background: #0f172a;
+      border-radius: 4px;
+      padding: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .code-line {
+      height: 5px;
+      border-radius: 3px;
+      margin-bottom: 7px;
+      animation: codeGlow 1.8s infinite ease-in-out;
+    }
+
+    .c1 { background: #f472b6; width: 42%; }
+    .c2 { background: #38bdf8; width: 78%; margin-left: 10px; animation-delay: 0.2s; }
+    .c3 { background: #4ade80; width: 62%; margin-left: 10px; animation-delay: 0.4s; }
+    .c4 { background: #facc15; width: 84%; margin-left: 18px; animation-delay: 0.6s; }
+    .c5 { background: #c084fc; width: 55%; margin-left: 10px; animation-delay: 0.8s; }
+
+    .cursor {
+      display: inline-block;
+      width: 5px;
+      height: 9px;
+      background: #4ade80;
+      animation: blink 0.8s infinite;
+    }
+
+    .laptop-base {
+      width: 185px;
+      height: 7px;
+      margin-left: -5px;
+      background: #27272a;
+      border-radius: 0 0 6px 6px;
+    }
+
+    .mousepad {
+      position: absolute;
+      bottom: 217px;
+      left: 392px;
+      width: 54px;
+      height: 4px;
+      background: #1e293b;
+      border-radius: 2px;
+      z-index: 4;
+    }
+
+    .mouse {
+      position: absolute;
+      bottom: 221px;
+      left: 410px;
+      width: 18px;
+      height: 9px;
+      background: #27272a;
+      border-radius: 8px 8px 2px 2px;
+      z-index: 5;
+      animation: mouseMove 2.2s infinite ease-in-out;
+    }
+
+    .photo-frame {
+      position: absolute;
+      bottom: 217px;
+      left: 462px;
+      width: 44px;
+      height: 58px;
+      background: #1e293b;
+      border: 3px solid #0f172a;
+      border-radius: 3px;
+      overflow: hidden;
+      z-index: 4;
+    }
+
+    .photo-frame::after {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      background: radial-gradient(circle at 50% 35%, #60a5fa, #1e3a8a);
+      border-radius: 2px;
+    }
+
+    /* ================= GIRL IN BLACK TOP & FULL JEANS ================= */
+    .girl-wrapper {
+      position: absolute;
+      bottom: 42px;
+      left: 52px;
+      width: 365px;
+      height: 365px;
+      z-index: 6;
+    }
+
+    /* Head & Neck (Three-Quarter Side Profile) */
+    .head {
+      position: absolute;
+      top: 18px;
+      left: 84px;
+      width: 64px;
+      height: 74px;
+      background: var(--skin);
+      border-radius: 32px 34px 28px 34px;
+      z-index: 3;
+    }
+
+    /* Subtle Side Cheek & Eyelash Hint */
+    .head::after {
+      content: '';
+      position: absolute;
+      top: 34px;
+      right: 10px;
+      width: 8px;
+      height: 3px;
+      border-bottom: 2px solid #18181b;
+      border-radius: 50%;
+    }
+
+    .neck {
+      position: absolute;
+      top: 84px;
+      left: 96px;
+      width: 24px;
+      height: 26px;
+      background: var(--skin-shadow);
+      z-index: 2;
+    }
+
+    /* Long Straight Dark Hair (Sleek Straight Cut) */
+    .hair-back {
+      position: absolute;
+      top: 12px;
+      left: 54px;
+      width: 96px;
+      height: 205px;
+      background: linear-gradient(160deg, var(--hair-highlight) 0%, var(--hair) 65%);
+      border-radius: 48px 48px 8px 12px;
+      z-index: 4;
+      box-shadow: 4px 8px 18px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Front Hair Framing Face */
+    .hair-front-strand {
+      position: absolute;
+      top: 16px;
+      left: 118px;
+      width: 28px;
+      height: 155px;
+      background: var(--hair);
+      border-radius: 0 32px 4px 12px;
+      clip-path: polygon(0 0, 100% 12%, 75% 100%, 15% 100%, 28% 35%);
+      z-index: 5;
+    }
+
+    /* Medium-Length Fitted Black Top (Tucked into Jeans) */
+    .black-top {
+      position: absolute;
+      top: 104px;
+      left: 66px;
+      width: 86px;
+      height: 112px;
+      background: linear-gradient(135deg, #27272a 0%, var(--top-black) 60%);
+      border-radius: 34px 38px 8px 10px;
+      z-index: 3;
+      box-shadow: inset -4px 0 8px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Short Sleeve */
+    .top-sleeve {
+      position: absolute;
+      top: 116px;
+      left: 112px;
+      width: 44px;
+      height: 36px;
+      background: #222226;
+      border-radius: 16px 20px 10px 10px;
+      transform: rotate(16deg);
+      z-index: 5;
+    }
+
+    /* Right Arm Reaching to Mouse/Keyboard */
+    .coding-arm {
+      position: absolute;
+      top: 142px;
+      left: 136px;
+      width: 165px;
+      height: 19px;
+      background: linear-gradient(to right, var(--skin-shadow), var(--skin));
+      border-radius: 10px;
+      transform: rotate(11deg);
+      transform-origin: left center;
+      z-index: 4;
+      animation: armType 2.2s infinite ease-in-out;
+    }
+
+    .wrist-band {
+      position: absolute;
+      right: 26px;
+      top: 0;
+      width: 3px;
+      height: 19px;
+      background: #18181b;
+    }
+
+    .hand {
+      position: absolute;
+      right: -12px;
+      top: 1px;
+      width: 22px;
+      height: 15px;
+      background: var(--skin);
+      border-radius: 6px 12px 10px 6px;
+    }
+
+    /* Full-Length Black/Dark-Wash Jeans (Waistband + Seated Thigh + Full Leg) */
+    .jeans-waist {
+      position: absolute;
+      top: 210px;
+      left: 68px;
+      width: 84px;
+      height: 16px;
+      background: var(--jeans-denim);
+      border-top: 2px solid var(--jeans-seam);
+      border-bottom: 2px solid #0f172a;
+      border-radius: 4px;
+      z-index: 4;
+    }
+
+    /* Belt Buckle Detail */
+    .jeans-waist::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      right: 12px;
+      width: 10px;
+      height: 8px;
+      border: 2px solid #94a3b8;
+      border-radius: 2px;
+    }
+
+    /* Seated Thigh */
+    .jeans-thigh {
+      position: absolute;
+      top: 222px;
+      left: 68px;
+      width: 145px;
+      height: 36px;
+      background: linear-gradient(to bottom, var(--jeans-denim), #0f172a);
+      border-radius: 10px 18px 16px 12px;
+      z-index: 3;
+    }
+
+    /* Back Leg Going Down to Floor */
+    .jeans-leg-back {
+      position: absolute;
+      top: 242px;
+      left: 174px;
+      width: 28px;
+      height: 106px;
+      background: #0f172a;
+      border-radius: 8px 10px 4px 4px;
+      transform: rotate(-4deg);
+      z-index: 2;
+    }
+
+    /* Front Full-Length Leg Going Down to Floor */
+    .jeans-leg-front {
+      position: absolute;
+      top: 240px;
+      left: 186px;
+      width: 30px;
+      height: 110px;
+      background: linear-gradient(to right, var(--jeans-denim), #162032);
+      border-right: 1.5px solid var(--jeans-seam);
+      border-radius: 10px 12px 4px 4px;
+      z-index: 4;
+    }
+
+    /* Jeans Cuff Hem */
+    .jeans-leg-front::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      border-top: 1.5px dashed #475569;
+    }
+
+    /* Clean Sneakers / Footwear */
+    .shoe-back {
+      position: absolute;
+      bottom: 2px;
+      left: 176px;
+      width: 38px;
+      height: 14px;
+      background: #e2e8f0;
+      border-bottom: 4px solid #94a3b8;
+      border-radius: 4px 12px 4px 4px;
+      z-index: 2;
+    }
+
+    .shoe-front {
+      position: absolute;
+      bottom: 0;
+      left: 188px;
+      width: 42px;
+      height: 15px;
+      background: #ffffff;
+      border-bottom: 4px solid #cbd5e1;
+      border-radius: 6px 14px 4px 4px;
+      z-index: 4;
+    }
+
+    /* ================= OFFICE CHAIR ================= */
+    .chair-back {
+      position: absolute;
+      top: 168px;
+      left: 18px;
+      width: 96px;
+      height: 82px;
+      background: #3e2723;
+      border-radius: 16px 24px 16px 16px;
+      box-shadow: inset -6px -6px 0 #281815;
+      z-index: 5;
+    }
+
+    .chair-armrest {
+      position: absolute;
+      top: 196px;
+      left: 104px;
+      width: 64px;
+      height: 11px;
+      background: #18181b;
+      border-radius: 8px;
+      transform: rotate(12deg);
+      z-index: 6;
+    }
+
+    .chair-frame {
+      position: absolute;
+      top: 205px;
+      left: 108px;
+      width: 8px;
+      height: 68px;
+      background: #cbd5e1;
+      z-index: 2;
+    }
+
+    .chair-seat {
+      position: absolute;
+      top: 256px;
+      left: 28px;
+      width: 138px;
+      height: 18px;
+      background: #281815;
+      border-radius: 10px;
+      z-index: 5;
+    }
+
+    .chair-leg-l, .chair-leg-r {
+      position: absolute;
+      bottom: 0;
+      width: 8px;
+      height: 92px;
+      background: #94a3b8;
+      z-index: 2;
+    }
+    .chair-leg-l { left: 42px; transform: rotate(5deg); }
+    .chair-leg-r { left: 142px; transform: rotate(-5deg); }
+
+    /* ================= WHITE TREE BOOKSHELF ================= */
+    .bookshelf {
+      position: absolute;
+      bottom: 42px;
+      right: 42px;
+      width: 195px;
+      height: 365px;
+      z-index: 3;
+    }
+
+    .shelf-spine {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 100%;
+      background: var(--desk-white);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .shelf-tier {
+      position: absolute;
+      width: 92px;
+      height: 12px;
+      background: var(--desk-white);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .t1 { top: 48px; left: 6px; }
+    .t2 { top: 82px; right: 6px; }
+    .t3 { top: 142px; left: 6px; }
+    .t4 { top: 185px; right: 6px; }
+    .t5 { top: 238px; left: 6px; }
+    .t6 { top: 282px; right: 6px; }
+    .t7 { bottom: 0; left: 0; width: 195px; height: 14px; }
+
+    .books-top {
+      position: absolute;
+      top: 32px;
+      right: 46px;
+      display: flex;
+      gap: 3px;
+    }
+    .book {
+      width: 7px;
+      height: 50px;
+      border-radius: 2px;
+    }
+    .b-green { background: #4ade80; }
+    .b-yellow { background: #facc15; }
+    .b-white { background: #f8fafc; }
+    .b-red { background: #ef4444; }
+    .b-blue { background: #3b82f6; }
+
+    .moon-lamp {
+      position: absolute;
+      top: 184px;
+      left: 26px;
+      width: 44px;
+      height: 44px;
+      background: radial-gradient(circle at 35% 35%, #ffffff, #e2e8f0);
+      border-radius: 50%;
+      box-shadow: 0 0 18px rgba(255, 255, 255, 0.85);
+    }
+
+    .moon-stand {
+      position: absolute;
+      top: 226px;
+      left: 36px;
+      width: 24px;
+      height: 12px;
+      border-left: 3px solid #d97706;
+      border-right: 3px solid #d97706;
+    }
+
+    .fox-box {
+      position: absolute;
+      top: 48px;
+      right: 12px;
+      width: 32px;
+      height: 34px;
+      background: #ef4444;
+      border-radius: 6px 6px 2px 2px;
+    }
+    .fox-box::before, .fox-box::after {
+      content: '';
+      position: absolute;
+      top: -6px;
+      width: 8px;
+      height: 8px;
+      background: #ef4444;
+      border-radius: 2px;
+    }
+    .fox-box::before { left: 2px; }
+    .fox-box::after { right: 2px; }
+
+    .mini-plant {
+      position: absolute;
+      width: 18px;
+      height: 16px;
+      background: #ffffff;
+      border-radius: 2px 2px 6px 6px;
+    }
+    .mini-plant::before {
+      content: '';
+      position: absolute;
+      top: -12px;
+      left: 1px;
+      width: 16px;
+      height: 14px;
+      background: #ec4899;
+      border-radius: 50%;
+    }
+    .mp1 { top: 32px; left: 62px; }
+    .mp2 { top: 266px; right: 24px; }
+    .mp2::before { background: #22c55e; }
+    .mp3 { bottom: 14px; left: 54px; }
+    .mp3::before { background: #a855f7; }
+
+    .books-bottom {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      display: flex;
+      gap: 3px;
+    }
+
+    /* ================= ANIMATIONS ================= */
+    @keyframes armType {
+      0%, 100% { transform: rotate(11deg) translateX(0); }
+      50% { transform: rotate(10.2deg) translateX(4px); }
+    }
+
+    @keyframes mouseMove {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(4px); }
+    }
+
+    @keyframes codeGlow {
+      0%, 100% { opacity: 0.78; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    @keyframes flicker {
+      0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        text-shadow:
+          0 0 5px #fff,
+          0 0 12px var(--neon-pink),
+          0 0 24px var(--neon-pink),
+          0 0 42px var(--neon-pink);
+      }
+      20%, 24%, 55% {
+        text-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scene">
+    <div class="floor"></div>
+
+    <!-- Neon Wall Sign -->
+    <div class="neon-sign">
+      <span class="neon-text">The Code Station</span>
+      <span class="neon-sub">&lt; BUILD • SHIP • REPEAT /&gt;</span>
+    </div>
+
+    <!-- Laptop Setup -->
+    <div class="laptop">
+      <div class="laptop-screen-frame">
+        <div class="laptop-screen">
+          <div class="code-line c1"></div>
+          <div class="code-line c2"></div>
+          <div class="code-line c3"></div>
+          <div class="code-line c4"></div>
+          <div class="code-line c5"></div>
+          <span class="cursor"></span>
+        </div>
+      </div>
+      <div class="laptop-base"></div>
+    </div>
+
+    <!-- Mouse & Desk Frame -->
+    <div class="mousepad"></div>
+    <div class="mouse"></div>
+    <div class="photo-frame"></div>
+
+    <!-- White Desk -->
+    <div class="desk">
+      <div class="desk-top"></div>
+      <div class="desk-leg-left"></div>
+      <div class="desk-back-panel"></div>
+      <div class="desk-leg-right"></div>
+    </div>
+
+    <!-- Girl Coding in Black Top & Full Jeans -->
+    <div class="girl-wrapper">
+      <div class="head"></div>
+      <div class="neck"></div>
+      <div class="hair-back"></div>
+      <div class="hair-front-strand"></div>
+
+      <!-- Medium-Length Black Top -->
+      <div class="black-top"></div>
+      <div class="top-sleeve"></div>
+
+      <!-- Coding Arm -->
+      <div class="coding-arm">
+        <div class="wrist-band"></div>
+        <div class="hand"></div>
+      </div>
+
+      <!-- Full-Length Jeans & Sneakers -->
+      <div class="jeans-waist"></div>
+      <div class="jeans-thigh"></div>
+      <div class="jeans-leg-back"></div>
+      <div class="jeans-leg-front"></div>
+      <div class="shoe-back"></div>
+      <div class="shoe-front"></div>
+
+      <!-- Chair -->
+      <div class="chair-back"></div>
+      <div class="chair-armrest"></div>
+      <div class="chair-frame"></div>
+      <div class="chair-seat"></div>
+      <div class="chair-leg-l"></div>
+      <div class="chair-leg-r"></div>
+    </div>
+
+    <!-- White Tiered Bookshelf -->
+    <div class="bookshelf">
+      <div class="shelf-spine"></div>
+      <div class="shelf-tier t1"></div>
+      <div class="shelf-tier t2"></div>
+      <div class="shelf-tier t3"></div>
+      <div class="shelf-tier t4"></div>
+      <div class="shelf-tier t5"></div>
+      <div class="shelf-tier t6"></div>
+      <div class="shelf-tier t7"></div>
+
+      <div class="mini-plant mp1"></div>
+      <div class="books-top">
+        <div class="book b-green"></div>
+        <div class="book b-yellow"></div>
+        <div class="book b-white"></div>
+      </div>
+      <div class="fox-box"></div>
+
+      <div class="moon-lamp"></div>
+      <div class="moon-stand"></div>
+
+      <div class="mini-plant mp2"></div>
+      <div class="books-bottom">
+        <div class="book b-blue"></div>
+        <div class="book b-red"></div>
+        <div class="book b-yellow"></div>
+      </div>
+      <div class="mini-plant mp3"></div>
+    </div>
+  </div>
+
+</body>
+</html>
